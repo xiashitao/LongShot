@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "LongShot 长截图",
+  "description": "滚动截取当前网页并保存为一张长图。",
+  "version": "0.2.0",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "截长图",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

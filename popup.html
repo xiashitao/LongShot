@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LongShot</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm1.5 4.5h7M8.5 12h7M8.5 15.5H13" />
+          </svg>
+        </div>
+        <div>
+          <h1>LongShot</h1>
+          <p id="pageTitle">当前标签页</p>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="截图设置">
+        <div class="capture-mode" role="radiogroup" aria-label="截图范围">
+          <label class="mode-option">
+            <input type="radio" name="captureMode" value="full" checked>
+            <span>整页</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="captureMode" value="area">
+            <span>选区</span>
+          </label>
+        </div>
+
+        <label class="control-row" for="format">
+          <span>格式</span>
+          <select id="format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </label>
+
+        <label class="control-row" for="quality">
+          <span>质量</span>
+          <input id="quality" type="range" min="60" max="100" value="92">
+        </label>
+
+        <label class="switch-row" for="hideFixed">
+          <span>隐藏悬浮元素</span>
+          <input id="hideFixed" type="checkbox" checked>
+        </label>
+      </section>
+
+      <section class="progress-wrap" aria-label="截图进度">
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progressBar"></span>
+        </div>
+        <p id="status" aria-live="polite">准备就绪</p>
+      </section>
+
+      <button id="captureBtn" class="primary-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+          <path d="M5 5h14" />
+        </svg>
+        <span>截取整页</span>
+      </button>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
